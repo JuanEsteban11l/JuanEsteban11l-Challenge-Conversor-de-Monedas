@@ -3,9 +3,9 @@ import java.util.Scanner;
 public class Main {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
-        boolean continuar = true;
+        Conversor conversor = new Conversor();
 
-        while (continuar) {
+        while (true) {
             System.out.println("**********************");
             System.out.println("Sea bienvenido/a al Conversor de Moneda =]");
             System.out.println("1) Dólar => Peso argentino");
@@ -18,24 +18,32 @@ public class Main {
             System.out.println("Elija una opción válida: ");
             System.out.println("**********************");
 
-            int opcion = scanner.nextInt();
+            String opcion = scanner.nextLine().trim();
 
-            if (opcion == 7) {
-                continuar = false;
+            if (opcion.equals("7")) {
                 System.out.println("Gracias por usar el conversor de monedas");
                 break;
             }
 
-            System.out.print("Ingrese el valor que deseas convertir: ");
-            double monto = scanner.nextDouble();
+            if (!opcion.matches("[1-6]")) {
+                System.out.println("Opción no válida, inténtelo de nuevo.");
+                continue;
+            }
 
-            // Realizar la conversión
-            Conversor conversor = new Conversor();
-            String resultado = conversor.convertir(opcion, monto);
-
-            System.out.println(resultado);
+            System.out.print("Ingrese el valor que desea convertir: ");
+            try {
+                double monto = leerMonto(scanner.nextLine());
+                System.out.println(conversor.convertir(Integer.parseInt(opcion), monto));
+            } catch (NumberFormatException e) {
+                System.out.println("Eso no es un número. Ejemplo válido: 150.50");
+            }
         }
 
         scanner.close();
+    }
+
+    // Acepta tanto 10.5 como 10,5.
+    static double leerMonto(String texto) {
+        return Double.parseDouble(texto.trim().replace(',', '.'));
     }
 }
